@@ -2,7 +2,7 @@ import './style.css'
 import { initMetrics } from './metrics.ts'
 import { initTurntable } from './turntable.ts'
 
-const EMAIL = 'iancoutinho40@gmail.com'
+const EMAIL = 'ianc@terpmail.umd.edu'
 
 function initReveal() {
   const els = document.querySelectorAll<HTMLElement>('.reveal')
