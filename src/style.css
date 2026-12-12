@@ -24,14 +24,28 @@
 
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#eceef2, #0c0d10);
-  --card: light-dark(#ffffff, #15171c);
-  --ink: light-dark(#0c0d10, #eef0f4);
-  --mut: light-dark(#555b66, #a3a9b5);
-  --line: light-dark(#d9dce3, #262932);
-  --acc: light-dark(#1f3dff, #7d8fff);
+  --bg: #eceef2;
+  --card: #ffffff;
+  --ink: #0c0d10;
+  --mut: #555b66;
+  --line: #d9dce3;
+  --acc: #1f3dff;
+  --on-acc: #fff;
+  --mail-hover: #9fb0ff;
   --sans: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c0d10;
+    --card: #15171c;
+    --ink: #eef0f4;
+    --mut: #a3a9b5;
+    --line: #262932;
+    --acc: #7d8fff;
+    --on-acc: #0c0d10;
+    --mail-hover: #1f3dff;
+  }
 }
 
 *,
@@ -119,7 +133,7 @@ a {
 }
 .cta:hover {
   background: var(--acc);
-  color: light-dark(#fff, #0c0d10);
+  color: var(--on-acc);
 }
 
 /* hero */
@@ -260,7 +274,7 @@ a.w:hover .t {
 .tag.p {
   background: var(--acc);
   border-color: var(--acc);
-  color: light-dark(#fff, #0c0d10);
+  color: var(--on-acc);
 }
 .t {
   margin: 0;
@@ -410,7 +424,7 @@ a.w:hover .thumb img {
   text-align: left;
 }
 .mail button:hover {
-  color: light-dark(#9fb0ff, #1f3dff);
+  color: var(--mail-hover);
 }
 .mail small {
   opacity: 0.6;

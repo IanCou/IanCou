@@ -21,17 +21,43 @@ function initReveal() {
   els.forEach((el) => io.observe(el))
 }
 
+function copyWithTextarea(text: string): boolean {
+  const area = document.createElement('textarea')
+  area.value = text
+  area.setAttribute('readonly', '')
+  area.style.position = 'fixed'
+  area.style.opacity = '0'
+  document.body.appendChild(area)
+  area.select()
+  let ok = false
+  try {
+    ok = document.execCommand('copy')
+  } catch {
+    ok = false
+  }
+  area.remove()
+  return ok
+}
+
 function initCopyEmail() {
   const button = document.getElementById('mail')
   const note = document.getElementById('mail-note')
   if (!button || !note) return
   let timer: number | undefined
   button.addEventListener('click', async () => {
+    let copied = false
     try {
       await navigator.clipboard.writeText(EMAIL)
-      note.textContent = 'copied'
+      copied = true
     } catch {
-      note.textContent = 'select and copy the address'
+      copied = copyWithTextarea(EMAIL)
+    }
+    if (copied) {
+      note.textContent = 'copied'
+    } else {
+      // No clipboard access at all: open the mail app instead.
+      note.textContent = 'opening your mail app'
+      window.location.href = `mailto:${EMAIL}`
     }
     window.clearTimeout(timer)
     timer = window.setTimeout(() => {
@@ -40,5 +66,6 @@ function initCopyEmail() {
   })
 }
 
+document.documentElement.dataset.ready = '1'
 initReveal()
 initCopyEmail()
