@@ -7,7 +7,6 @@
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
-    "jsx": "react-jsx",
     "types": ["vite/client"],
     "noEmit": true,
     "strict": true,
