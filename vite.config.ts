@@ -1,16 +1,17 @@
-import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+
+// The public metrics endpoint only allows the production origins,
+// so local dev and preview reach it through this proxy.
+const proxy = {
+  '/__metrics': {
+    target: 'https://metrics.iancoutinho.net',
+    changeOrigin: true,
+    rewrite: () => '/v1/overview.json',
+  },
+}
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
-  server: {
-    proxy: {
-      '/__metrics': {
-        target: 'https://metrics.iancoutinho.net',
-        changeOrigin: true,
-        rewrite: () => '/v1/overview.json',
-      },
-    },
-  },
+  server: { proxy },
+  preview: { proxy },
 })

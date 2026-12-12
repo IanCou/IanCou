@@ -1,21 +1,327 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#eceef2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0d10" media="(prefers-color-scheme: dark)" />
+    <title>Ian Coutinho · Infrastructure, with the numbers to prove it</title>
+    <meta
+      name="description"
+      content="Ian Coutinho studies CS at the University of Maryland. He helps run 40+ GPU nodes for 200+ researchers at UMIACS and built Hyades, a three-node homelab running 50+ self-hosted services."
+    />
+    <link rel="canonical" href="https://www.iancoutinho.net/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ian Coutinho" />
+    <meta property="og:title" content="Ian Coutinho · I keep the machines running. Then I build new ones." />
+    <meta
+      property="og:description"
+      content="40+ GPU nodes for 200+ researchers at UMIACS by day. Hyades, a homelab of three rescued machines running 50+ services, by night."
+    />
+    <meta property="og:url" content="https://www.iancoutinho.net/" />
+    <meta property="og:image" content="https://www.iancoutinho.net/images/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="3D render of Hyades: three small tower PCs in white, black and blue" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ian Coutinho",
+        "url": "https://www.iancoutinho.net/",
+        "image": "https://www.iancoutinho.net/images/portfolio/ian-coutinho.jpg",
+        "email": "mailto:iancoutinho40@gmail.com",
+        "jobTitle": "Systems Administrator and Developer",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "University of Maryland Institute for Advanced Computer Studies (UMIACS)",
+          "url": "https://www.umiacs.umd.edu/"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Maryland, College Park",
+          "url": "https://umd.edu/"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/iancoutinho",
+          "https://github.com/IanCou",
+          "https://www.instagram.com/ianc40/",
+          "https://devpost.com/iancoutinho"
+        ]
+      }
+    </script>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ian Coutinho</title>
-    <meta name="description" content="Ian Coutinho, CS at UMD. I do infrastructure." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&family=Pinyon+Script&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      document.documentElement.classList.add('js')
+    </script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <header class="top">
+      <div class="in">
+        <a class="brand" href="#top">IAN COUTINHO</a>
+        <nav aria-label="Sections">
+          <a href="#work">Work</a><a href="#record">Record</a><a href="#contact">Contact</a>
+        </nav>
+        <a class="cta" href="#contact">Let's talk</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero in" aria-labelledby="hero-title">
+        <h1 id="hero-title">I keep the machines running. <span>Then I build new ones.</span></h1>
+        <div class="sub">
+          <p>
+            CS at the University of Maryland, class of 2028. By day, <b>40+ GPU nodes for 200+ researchers</b> at
+            UMIACS. By night, <b>Hyades</b>: three machines rescued from e-waste running 50+ services. Below is Hyades.
+            Drag it.
+          </p>
+          <div class="links">
+            <a class="pill" href="https://github.com/IanCou">GitHub</a>
+            <a class="pill" href="https://www.linkedin.com/in/iancoutinho">LinkedIn</a>
+            <a class="pill" href="https://devpost.com/iancoutinho">Devpost</a>
+          </div>
+        </div>
+
+        <div
+          class="stage"
+          id="stage"
+          role="img"
+          tabindex="0"
+          aria-label="3D render of Hyades: three small tower PCs in white, black and blue, which rotate as you drag or scroll"
+        >
+          <img
+            id="frame"
+            src="/images/hyades/hero-1800.webp"
+            srcset="/images/hyades/hero-960.webp 960w, /images/hyades/hero-1800.webp 1800w"
+            sizes="(max-width: 1240px) 92vw, 1140px"
+            width="1800"
+            height="1100"
+            alt=""
+            fetchpriority="high"
+            decoding="async"
+            draggable="false"
+          />
+          <div class="scrub" aria-hidden="true"><i id="scrub"></i></div>
+          <div class="cap">
+            <span>hyades-a · hyades-b · hyades-c</span><span>rendered in Blender · drag to rotate</span>
+          </div>
+        </div>
+
+        <div class="live" id="live" aria-label="Live Hyades fleet metrics">
+          <div class="live-head">
+            <span class="dot" id="fleet-dot" data-status="unknown" aria-hidden="true"></span>
+            <div>
+              <b>Hyades, right now</b>
+              <span id="metrics-status" role="status" aria-live="polite">Connecting</span>
+            </div>
+          </div>
+          <dl class="live-grid">
+            <div data-metric="cpuPercent"><dt>CPU</dt><dd><span data-value>—</span><small>%</small></dd></div>
+            <div data-metric="memoryPercent"><dt>Memory</dt><dd><span data-value>—</span><small>%</small></dd></div>
+            <div data-metric="storagePercent"><dt>Storage</dt><dd><span data-value>—</span><small>%</small></dd></div>
+            <div data-metric="availabilityPercent">
+              <dt>Availability</dt>
+              <dd><span data-value>—</span><small>%</small></dd>
+            </div>
+          </dl>
+          <div class="live-foot">
+            <span id="service-checks">Public checks loading</span>
+            <a href="https://uptime.iancoutinho.net/status/portfolio">Status page ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="band in" id="work" aria-labelledby="work-title">
+        <div class="hd reveal">
+          <h2 id="work-title">Selected work</h2>
+          <p>Infrastructure people depend on, and hackathon builds that won something.</p>
+        </div>
+        <div class="work">
+          <div class="w reveal">
+            <div>
+              <div class="tagrow"><span class="tag p">Student sysadmin</span><span class="tag">Slurm · Puppet · LDAP</span></div>
+              <h3 class="t">UMIACS GPU cluster</h3>
+              <p>Bare-metal provisioning, scheduling and config management for the institute's shared GPU cluster.</p>
+            </div>
+            <div class="m"><b>200+</b><small>researchers served</small></div>
+            <div class="thumb txt">40+ nodes, RHEL</div>
+          </div>
+
+          <a class="w reveal" href="https://github.com/IanCou/Hyades">
+            <div>
+              <div class="tagrow"><span class="tag p">Homelab</span><span class="tag">Proxmox · Terraform · Ansible</span></div>
+              <h3 class="t">Hyades ↗</h3>
+              <p>Three rescued machines running 50+ self-hosted services, deployed through GitOps CI/CD.</p>
+            </div>
+            <div class="m"><b>50+</b><small>services on 3 nodes</small></div>
+            <div class="thumb">
+              <img
+                src="/images/work/homelab-status.webp"
+                alt="Screenshot of the Hyades Uptime Kuma service status page"
+                width="560"
+                height="420"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </a>
+
+          <a class="w reveal" href="https://appdevclub.com/">
+            <div>
+              <div class="tagrow"><span class="tag p">Director of Tech Ops</span><span class="tag">Self-hosted SSO</span></div>
+              <h3 class="t">App Dev Club ↗</h3>
+              <p>Runs the infrastructure behind a 400+ member student org, including the People Portal.</p>
+            </div>
+            <div class="m"><b>−80%</b><small>AWS spend</small></div>
+            <div class="thumb">
+              <img
+                src="/images/work/app-dev-club.webp"
+                alt="Students at an App Dev Club project symposium"
+                width="560"
+                height="420"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </a>
+
+          <div class="w reveal">
+            <div>
+              <div class="tagrow"><span class="tag p">SWE intern</span><span class="tag">Recruitment platform</span></div>
+              <h3 class="t">Bold Insight</h3>
+              <p>
+                Built an applicant-tracking platform that replaces paid panel services, plus Discord analytics
+                pipelines.
+              </p>
+            </div>
+            <div class="m"><b>$100Ks</b><small>saved per year</small></div>
+            <div class="thumb txt">Recruitment platform</div>
+          </div>
+
+          <a class="w reveal" href="https://devpost.com/software/replay-wq5isz">
+            <div>
+              <div class="tagrow">
+                <span class="tag p">2nd place · Bitcamp 2026</span><span class="tag">ARKit + ESP32 IMUs</span>
+              </div>
+              <h3 class="t">Replay ↗</h3>
+              <p>Full-body 3D motion capture from one phone camera and wearable sensors over WiFi.</p>
+            </div>
+            <div class="m"><b>2nd</b><small>of Bitcamp 2026</small></div>
+            <div class="thumb">
+              <img
+                src="/images/work/replay-bitcamp.webp"
+                alt="Replay's point cloud capture of a Bitcamp table and people"
+                width="560"
+                height="420"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </a>
+
+          <a class="w reveal" href="https://devpost.com/software/splatt-72dxb8">
+            <div>
+              <div class="tagrow">
+                <span class="tag p">Winner · UMD × IronSite</span><span class="tag">Gaussian splatting</span>
+              </div>
+              <h3 class="t">Splatt ↗</h3>
+              <p>Phone video in, a 3D Gaussian splat out.</p>
+            </div>
+            <div class="m"><b>$1K</b><small>prize</small></div>
+            <div class="thumb txt">Gaussian splatting</div>
+          </a>
+        </div>
+      </section>
+
+      <section class="band in record" id="record" aria-label="Record">
+        <div class="cols">
+          <div class="col reveal">
+            <h2>Recognition<span>05</span></h2>
+            <div class="it">
+              <b><a href="https://devpost.com/software/replay-wq5isz">Bitcamp</a><span>2026</span></b>
+              <div>2nd place with Replay</div>
+            </div>
+            <div class="it">
+              <b><a href="https://devpost.com/software/splatt-72dxb8">UMD × IronSite</a><span>2026</span></b>
+              <div>$1,000 with Splatt</div>
+            </div>
+            <div class="it">
+              <b
+                ><a href="https://www.firstinspires.org/resources/library/ftc/championship-information"
+                  >FIRST Tech Challenge</a
+                ><span>2025</span></b
+              >
+              <div>World Championship, lead software</div>
+            </div>
+            <div class="it">
+              <b
+                ><a href="https://www.lockheedmartin.com/en-us/who-we-are/communities/codequest.html"
+                  >Lockheed Martin CodeQuest</a
+                ><span>2025</span></b
+              >
+              <div>1st, advanced division</div>
+            </div>
+            <div class="it">
+              <b><a href="https://tsaweb.org/competitions/50">TSA Webmaster</a><span>2024</span></b>
+              <div>1st at state</div>
+            </div>
+          </div>
+
+          <div class="col reveal">
+            <h2>Also built<span>04</span></h2>
+            <div class="it">
+              <b><a href="https://github.com/IanCou/Nebula">Nebula</a><span>Apr 2026</span></b>
+              <div>Multimodal desktop search · Tauri + FastAPI</div>
+            </div>
+            <div class="it">
+              <b><a href="https://github.com/IanCou/Chat2Craft">Chat2Craft</a><span>Apr 2026</span></b>
+              <div>Voice-controlled Minecraft · Whisper + Gemini</div>
+            </div>
+            <div class="it">
+              <b><a href="https://github.com/IanCou/Dialex">Dialex</a><span>Mar 2026</span></b>
+              <div>AI debate practice with live coaching</div>
+            </div>
+            <div class="it">
+              <b>First PC build<span>c. 2019</span></b>
+              <div>Age 12, where it started</div>
+            </div>
+          </div>
+
+          <div class="col reveal">
+            <h2>Education<span>02</span></h2>
+            <div class="it">
+              <b>University of Maryland<span>Class of 2028</span></b>
+              <div>B.S. Computer Science</div>
+            </div>
+            <div class="it">
+              <b>QUEST Honors<span>UMD</span></b>
+              <div>Cross-disciplinary quality and innovation program</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band contact" id="contact" aria-labelledby="contact-title">
+        <div class="in">
+          <h2 id="contact-title">Have a cluster that needs a caretaker?</h2>
+          <div class="mail">
+            <button type="button" id="mail">iancoutinho40@gmail.com</button>
+            <small id="mail-note" role="status" aria-live="polite">click to copy</small>
+          </div>
+          <footer class="foot">
+            <span>© 2026 Ian Coutinho</span>
+            <a href="https://github.com/IanCou">GitHub</a>
+            <a href="https://www.linkedin.com/in/iancoutinho">LinkedIn</a>
+            <a href="mailto:iancoutinho40@gmail.com">Email</a>
+            <a href="https://uptime.iancoutinho.net/status/portfolio">Status</a>
+          </footer>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
