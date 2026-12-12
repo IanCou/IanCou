@@ -1,6 +1,4 @@
 import './style.css'
-import { initMetrics } from './metrics.ts'
-import { initTurntable } from './turntable.ts'
 
 const EMAIL = 'ianc@terpmail.umd.edu'
 
@@ -44,5 +42,3 @@ function initCopyEmail() {
 
 initReveal()
 initCopyEmail()
-initTurntable()
-initMetrics()

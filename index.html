@@ -73,66 +73,28 @@
 
     <main id="top">
       <section class="hero in" aria-labelledby="hero-title">
-        <h1 id="hero-title">I keep the machines running. <span>Then I build new ones.</span></h1>
+        <div class="lead">
+          <h1 id="hero-title">I keep the machines running. <span>Then I build new ones.</span></h1>
+          <img
+            class="portrait"
+            src="/images/portfolio/ian-coutinho.jpg"
+            width="400"
+            height="400"
+            alt="Ian Coutinho"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
         <div class="sub">
           <p>
             CS at the University of Maryland, class of 2028. By day, <b>40+ GPU nodes for 200+ researchers</b> at
-            UMIACS. By night, <b>Hyades</b>: three machines rescued from e-waste running 50+ services. Below is Hyades.
-            Drag it.
+            UMIACS. By night, <b>Hyades</b>: three machines rescued from e-waste running 50+ services.
           </p>
           <div class="links">
             <a class="pill" href="https://x.com/iancoutinho40">X</a>
             <a class="pill" href="https://www.linkedin.com/in/iancoutinho">LinkedIn</a>
             <a class="pill" href="https://github.com/IanCou">GitHub</a>
             <a class="pill" href="https://devpost.com/iancoutinho">Devpost</a>
-          </div>
-        </div>
-
-        <div
-          class="stage"
-          id="stage"
-          role="img"
-          tabindex="0"
-          aria-label="3D render of Hyades: three small tower PCs in white, black and blue, which rotate as you drag or scroll"
-        >
-          <img
-            id="frame"
-            src="/images/hyades/hero-1800.webp"
-            srcset="/images/hyades/hero-960.webp 960w, /images/hyades/hero-1800.webp 1800w"
-            sizes="(max-width: 1240px) 92vw, 1140px"
-            width="1800"
-            height="1100"
-            alt=""
-            fetchpriority="high"
-            decoding="async"
-            draggable="false"
-          />
-          <div class="scrub" aria-hidden="true"><i id="scrub"></i></div>
-          <div class="cap">
-            <span>hyades-a · hyades-b · hyades-c</span><span>rendered in Blender · drag to rotate</span>
-          </div>
-        </div>
-
-        <div class="live" id="live" aria-label="Live Hyades fleet metrics">
-          <div class="live-head">
-            <span class="dot" id="fleet-dot" data-status="unknown" aria-hidden="true"></span>
-            <div>
-              <b>Hyades, right now</b>
-              <span id="metrics-status" role="status" aria-live="polite">Connecting</span>
-            </div>
-          </div>
-          <dl class="live-grid">
-            <div data-metric="cpuPercent"><dt>CPU</dt><dd><span data-value>—</span><small>%</small></dd></div>
-            <div data-metric="memoryPercent"><dt>Memory</dt><dd><span data-value>—</span><small>%</small></dd></div>
-            <div data-metric="storagePercent"><dt>Storage</dt><dd><span data-value>—</span><small>%</small></dd></div>
-            <div data-metric="availabilityPercent">
-              <dt>Availability</dt>
-              <dd><span data-value>—</span><small>%</small></dd>
-            </div>
-          </dl>
-          <div class="live-foot">
-            <span id="service-checks">Public checks loading</span>
-            <a href="https://uptime.iancoutinho.net/status/portfolio">Status page ↗</a>
           </div>
         </div>
       </section>
@@ -316,11 +278,6 @@
           </div>
           <footer class="foot">
             <span>© 2026 Ian Coutinho</span>
-            <a href="https://x.com/iancoutinho40">X</a>
-            <a href="https://www.linkedin.com/in/iancoutinho">LinkedIn</a>
-            <a href="https://github.com/IanCou">GitHub</a>
-            <a href="mailto:ianc@terpmail.umd.edu">Email</a>
-            <a href="https://uptime.iancoutinho.net/status/portfolio">Status</a>
           </footer>
         </div>
       </section>
